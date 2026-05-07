@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}ToS Demystifier - Home{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4 fw-bold text-white mb-4">🛡️ ToS Demystifier</h1>
+            <p class="lead text-light mb-5">Know what you're agreeing to. Paste a URL, upload a PDF, or drop in the raw text to instantly analyze Terms of Service for risks.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg bg-dark border-secondary rounded-4">
+                <div class="card-header bg-dark border-bottom border-secondary p-0">
+                    <ul class="nav nav-tabs nav-fill border-0" id="scanTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active rounded-0 text-light py-3 border-secondary" id="url-tab" data-bs-toggle="tab" data-bs-target="#url-pane" type="button" role="tab" onclick="setSourceType('url')">🔗 URL</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-0 text-light py-3 border-secondary" id="text-tab" data-bs-toggle="tab" data-bs-target="#text-pane" type="button" role="tab" onclick="setSourceType('text')">📝 Text</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-0 text-light py-3 border-secondary" id="pdf-tab" data-bs-toggle="tab" data-bs-target="#pdf-pane" type="button" role="tab" onclick="setSourceType('pdf')">📄 PDF</button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.source_type }}
+                        
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                Please correct the errors below.
+                                {{ form.errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="tab-content" id="scanTabsContent">
+                            <div class="tab-pane fade show active" id="url-pane" role="tabpanel">
+                                <label class="form-label text-light">Terms of Service URL</label>
+                                {{ form.source_url }}
+                            </div>
+                            
+                            <div class="tab-pane fade" id="text-pane" role="tabpanel">
+                                <label class="form-label text-light">Paste Raw Text</label>
+                                {{ form.raw_text }}
+                            </div>
+                            
+                            <div class="tab-pane fade" id="pdf-pane" role="tabpanel">
+                                <label class="form-label text-light">Upload PDF Document</label>
+                                {{ form.uploaded_file }}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Analyze Document</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (needed for tabs) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function setSourceType(type) {
+        document.getElementById('id_source_type').value = type;
+    }
+</script>
+{% endblock %}
